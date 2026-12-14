@@ -1,7 +1,7 @@
 import Hero from "@/components/hero";
 import BentoGrid from "@/components/bento-grid";
-import { profile, projects, techStack, timeline } from "@/lib/data";
-import { ArrowUpRight } from "lucide-react";
+import ProjectsSection from "@/components/projects-section";
+import { profile, techStack, timeline } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -34,56 +34,7 @@ export default function Home() {
 
         <Hero />
         <BentoGrid />
-
-        <section id="projects" className="scroll-mt-12 border-t border-zinc-900 py-20 sm:py-24">
-          <div className="mb-10 flex items-end justify-between gap-6">
-            <div>
-              <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-zinc-600">
-                A few things I’m exploring
-              </p>
-              <h2 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
-                Selected projects
-              </h2>
-            </div>
-            <span className="hidden font-mono text-xs text-zinc-600 sm:block">
-              01 — 04
-            </span>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {projects.map((project, index) => (
-              <article
-                key={project.name}
-                className="group rounded-xl border border-zinc-800/80 bg-zinc-900/30 p-6 transition-colors hover:border-zinc-700 hover:bg-zinc-900/60 sm:p-7"
-              >
-                <div className="mb-8 flex items-center justify-between">
-                  <span className="font-mono text-xs text-zinc-600">
-                    0{index + 1}
-                  </span>
-                  <span className="rounded-full border border-zinc-800 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-zinc-500">
-                    {project.label}
-                  </span>
-                </div>
-                <h3 className="flex items-center gap-2 text-xl font-medium tracking-tight text-zinc-100">
-                  {project.name}
-                  <ArrowUpRight className="size-4 text-zinc-600 transition-colors group-hover:text-zinc-300" />
-                </h3>
-                <p className="mt-3 min-h-14 text-sm leading-6 text-zinc-500">
-                  {project.description}
-                </p>
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${project.name} technologies`}>
-                  {project.technologies.map((technology) => (
-                    <li
-                      key={technology}
-                      className="rounded-md bg-zinc-800/60 px-2 py-1 font-mono text-[11px] text-zinc-400"
-                    >
-                      {technology}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
+        <ProjectsSection />
 
         <section id="stack" className="scroll-mt-12 border-t border-zinc-900 py-20 sm:py-24">
           <div className="mb-10">

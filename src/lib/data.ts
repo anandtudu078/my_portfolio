@@ -23,10 +23,18 @@ export interface TechCategory {
 }
 
 export interface Project {
-  name: string;
-  description: string;
-  technologies: string[];
-  label: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  metric: string;
+  overview: string;
+  architectureSummary: string;
+  diagramPath: string | null;
+  bottleneckTitle: string;
+  bottleneckSolution: string;
+  techStack: string[];
+  repoUrl: string;
+  liveUrl: string | null;
 }
 
 export interface TimelineEntry {
@@ -122,32 +130,72 @@ export const communityHighlights: CommunityHighlight[] = [
 
 export const projects: Project[] = [
   {
-    name: "Guardians AI",
-    description:
-      "An AI-powered safety companion concept designed to make guidance and essential resources easier to reach.",
-    technologies: ["AI", "TypeScript", "Next.js"],
-    label: "AI for good",
+    slug: "guardians-ai",
+    title: "Guardians AI",
+    tagline: "A safety-first AI companion that connects people with practical guidance and support resources.",
+    metric: "Guidance → resources",
+    overview:
+      "Finding relevant safety guidance can mean navigating fragmented information at a stressful moment. Guardians AI is a concept for a clear, supportive entry point: understand what someone is asking, offer concise next steps, and make trusted resources easy to reach. It is designed to support access to information, not replace emergency services or professional advice.",
+    architectureSummary:
+      "Web client → request validation → safety-aware AI orchestration → curated resource links",
+    diagramPath: null,
+    bottleneckTitle: "Making AI guidance safe to act on",
+    bottleneckSolution:
+      "Keep the assistant's role narrow: pair concise responses with curated resource links, make urgent-help paths prominent, and avoid presenting generated guidance as a substitute for qualified support.",
+    techStack: ["Next.js", "TypeScript", "LLM APIs", "Safety workflows"],
+    repoUrl: "https://github.com/anandtudu078/guardians-ai",
+    liveUrl: null,
   },
   {
-    name: "Leo Voice Agent",
-    description:
-      "A voice-first assistant exploring more natural, hands-free interactions with AI.",
-    technologies: ["Voice AI", "Python", "LLM APIs"],
-    label: "Voice systems",
+    slug: "leo-voice-agent",
+    title: "Leo Voice Agent",
+    tagline: "A voice-first assistant concept for more natural, hands-free interactions with AI.",
+    metric: "Voice-first interaction",
+    overview:
+      "Typing is not always the most natural way to work with an assistant. Leo Voice Agent explores a conversational interface that can capture speech, interpret a request, and respond in a way that feels direct and easy to follow. The system is organized as distinct speech, agent, and response stages so each part can be tuned independently.",
+    architectureSummary:
+      "Microphone → speech recognition → agent and tool routing → response generation → speech output",
+    diagramPath: null,
+    bottleneckTitle: "Keeping voice turns responsive and coherent",
+    bottleneckSolution:
+      "Treat a conversation turn as a pipeline with clear boundaries between recognition, reasoning, and speech output. That separation makes delays easier to locate and lets the experience provide useful feedback while a response is being prepared.",
+    techStack: ["Python", "Voice AI", "LLM APIs", "Speech processing"],
+    repoUrl: "https://github.com/anandtudu078/leo-voice-agent",
+    liveUrl: null,
   },
   {
-    name: "VertexFlow",
-    description:
-      "A workflow automation concept for connecting APIs, AI models, and repeatable tasks.",
-    technologies: ["Automation", "Node.js", "APIs"],
-    label: "Developer tools",
+    slug: "vertexflow",
+    title: "VertexFlow",
+    tagline: "A workflow automation concept for composing APIs, AI models, and repeatable tasks.",
+    metric: "Composable workflows",
+    overview:
+      "Small automations become difficult to maintain when integrations and AI calls are scattered across one-off scripts. VertexFlow is a developer-tool concept for describing repeatable workflows as connected steps, then making each run easier to understand and improve. Its focus is composability: connect capabilities without hiding what happened during execution.",
+    architectureSummary:
+      "Workflow definition → validated execution plan → API and AI steps → run status and trace",
+    diagramPath: null,
+    bottleneckTitle: "Orchestrating unreliable external calls",
+    bottleneckSolution:
+      "Model integrations as explicit workflow steps with clear inputs, outputs, and run status. This gives failures a visible boundary, supports deliberate retry and timeout behavior, and makes a workflow's progress easier to inspect.",
+    techStack: ["TypeScript", "Node.js", "REST APIs", "Workflow automation"],
+    repoUrl: "https://github.com/anandtudu078/vertexflow",
+    liveUrl: null,
   },
   {
-    name: "Nimo",
-    description:
-      "A lightweight digital companion concept for bringing everyday ideas and tasks into one place.",
-    technologies: ["Product design", "React", "TypeScript"],
-    label: "Productivity",
+    slug: "nimo",
+    title: "Nimo",
+    tagline: "A lightweight digital companion concept for turning everyday ideas into organized action.",
+    metric: "Ideas → next steps",
+    overview:
+      "Ideas and small tasks are easy to lose when they live across notes, tabs, and half-remembered plans. Nimo is a digital companion concept centered on quick capture and a calm, useful view of what to do next. The product direction favors a low-friction interface and a simple structure over a heavy productivity system.",
+    architectureSummary:
+      "Quick-capture interface → typed task and idea model → organization layer → focused action views",
+    diagramPath: null,
+    bottleneckTitle: "Capturing quickly without losing useful structure",
+    bottleneckSolution:
+      "Keep initial capture lightweight, then add only the structure needed to make an item actionable. Separating capture from organization avoids slowing down the moment an idea is recorded while still making it useful later.",
+    techStack: ["React", "TypeScript", "Product design", "Responsive UI"],
+    repoUrl: "https://github.com/anandtudu078/nimo",
+    liveUrl: null,
   },
 ];
 
