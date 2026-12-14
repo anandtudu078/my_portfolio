@@ -199,8 +199,8 @@ export default function BentoGrid() {
         >
           <div className="mb-5">
             <p className="mb-2 font-mono text-xs text-zinc-600">03 / COMMUNITY</p>
-            <h3 id="community-title" className="text-lg font-medium text-zinc-100">
-              Open source & hackathons
+            <h3 id="community-title" className="break-words text-lg font-medium text-zinc-100">
+              Lablab.ai, Condense &amp; open source
             </h3>
           </div>
           <ul className="space-y-4">

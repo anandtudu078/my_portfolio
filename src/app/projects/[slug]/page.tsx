@@ -38,7 +38,7 @@ export default async function ProjectCaseStudyPage(props: {
               Engineering case study
             </span>
           </div>
-          <h1 className="text-4xl font-semibold tracking-tight text-zinc-100 sm:text-6xl">
+          <h1 className="break-words text-4xl font-semibold tracking-tight text-zinc-100 sm:text-6xl">
             {project.title}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg">

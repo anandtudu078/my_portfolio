@@ -122,9 +122,16 @@ export const communityHighlights: CommunityHighlight[] = [
     href: "https://github.com/zulip/zulip",
   },
   {
-    name: "AI & systems hackathons",
+    name: "Lablab.ai Hackathons",
     type: "Hackathons",
-    description: "Prototyping intelligent systems with a team under time constraints.",
+    description:
+      "Participating in Lablab.ai hackathons, shipping AI developer tools including Safe-to-Touch for the IBM Bob 2.0 Hackathon, and building voice AI agents.",
+  },
+  {
+    name: "Condense Hackathon",
+    type: "Hackathons",
+    description:
+      "Participating in the Condense Hackathon and building real-time, systems-focused engineering prototypes.",
   },
 ];
 
@@ -181,31 +188,75 @@ export const projects: Project[] = [
     liveUrl: null,
   },
   {
-    slug: "nimo",
-    title: "Nimo",
-    tagline: "A lightweight digital companion concept for turning everyday ideas into organized action.",
-    metric: "Ideas → next steps",
+    slug: "safeship",
+    title: "SafeShip",
+    tagline:
+      "A pre-deployment security layer that helps protect modern and no-code apps before release.",
+    metric: "Safer pre-deploys",
     overview:
-      "Ideas and small tasks are easy to lose when they live across notes, tabs, and half-remembered plans. Nimo is a digital companion concept centered on quick capture and a calm, useful view of what to do next. The product direction favors a low-friction interface and a simple structure over a heavy productivity system.",
+      "Modern and no-code applications can move quickly, but exposed endpoints, environment configuration mistakes, and missed release checks create avoidable risk. SafeShip is a security and pre-deployment protection layer that checks these areas before a deployment, surfaces actionable findings, and supports automated release checks. It is designed to add a preventive checkpoint without replacing a dedicated security review.",
     architectureSummary:
-      "Quick-capture interface → typed task and idea model → organization layer → focused action views",
+      "Application and deployment inputs → endpoint and environment checks → actionable findings → automated release gate",
     diagramPath: null,
-    bottleneckTitle: "Capturing quickly without losing useful structure",
+    bottleneckTitle: "Finding exposure without slowing releases",
     bottleneckSolution:
-      "Keep initial capture lightweight, then add only the structure needed to make an item actionable. Separating capture from organization avoids slowing down the moment an idea is recorded while still making it useful later.",
-    techStack: ["React", "TypeScript", "Product design", "Responsive UI"],
-    repoUrl: "https://github.com/anandtudu078/nimo",
+      "Run focused checks in the pre-deployment path, report findings with clear context, and provide an explicit release-check result so teams can address risk within their existing deployment workflow.",
+    techStack: ["Security tooling", "Endpoint analysis", "Environment checks", "Release automation"],
+    repoUrl: "https://github.com/anandtudu078/safeship",
     liveUrl: null,
+  },
+  {
+    slug: "warmpath-india",
+    title: "WarmPath India",
+    tagline:
+      "A warm-intro intelligence platform connecting builders with relevant engineering contacts through proof of work.",
+    metric: "Proof of work → warm intros",
+    overview:
+      "Cold outreach is difficult when builders have little context for who might be relevant to contact. WarmPath India is a full-stack platform that syncs GitHub proof-of-work and uses it to match builders with relevant engineering contacts, supporting both cold outreach and warmer introductions. The application is built with Next.js, TypeScript, Prisma, and Supabase PostgreSQL.",
+    architectureSummary:
+      "GitHub proof-of-work sync → builder profiles and contact data → relevance matching → outreach workspace",
+    diagramPath: null,
+    bottleneckTitle: "Turning public work into relevant connections",
+    bottleneckSolution:
+      "Use synced GitHub projects and activity as concrete signals about a builder's interests, then connect those signals to engineering contacts so outreach can start with useful context rather than a generic message.",
+    techStack: ["Next.js", "TypeScript", "Prisma", "Supabase PostgreSQL"],
+    repoUrl: "https://github.com/anandtudu078/warmpath-india",
+    liveUrl: null,
+  },
+  {
+    slug: "safe-to-touch",
+    title: "Should I Touch This? (Safe-to-Touch)",
+    tagline:
+      "A pre-flight Git repository audit that reveals risk and blast radius before you modify an unfamiliar codebase.",
+    metric: "Repository blast-radius scan",
+    overview:
+      "Changing an unfamiliar repository can affect critical files and dependencies far beyond the first edit. Should I Touch This? (Safe-to-Touch) audits a Git repository before developers modify it, highlighting risk signals and potential blast radius to support a more informed pre-flight decision. The tool is deployed on Hugging Face Spaces.",
+    architectureSummary:
+      "Git repository → structure and change-risk signals → blast-radius analysis → pre-flight risk report",
+    diagramPath: null,
+    bottleneckTitle: "Understanding downstream impact before the first edit",
+    bottleneckSolution:
+      "Inspect repository structure and relationships before changes begin, then present the findings as a concise risk and blast-radius report so developers can identify critical areas and plan safer modifications.",
+    techStack: ["Git", "Repository analysis", "Risk assessment", "Hugging Face Spaces"],
+    repoUrl: "https://github.com/anandtudu078/safe-to-touch",
+    liveUrl: "https://huggingface.co/spaces/anandtudu078/safe-to-touch",
   },
 ];
 
 export const timeline: TimelineEntry[] = [
   {
     date: "2025 — present",
-    title: "Building at hackathons",
+    title: "Lablab.ai Hackathons",
     type: "Hackathon",
     description:
-      "Turning early ideas into focused prototypes, collaborating across roles, and learning to ship under time constraints.",
+      "Participating in Lablab.ai hackathons, shipping AI developer tools including Safe-to-Touch for the IBM Bob 2.0 Hackathon, and building voice AI agents.",
+  },
+  {
+    date: "2025 — present",
+    title: "Condense Hackathon",
+    type: "Hackathon",
+    description:
+      "Participating in the Condense Hackathon and building real-time, systems-focused engineering prototypes.",
   },
   {
     date: "2024 — present",
