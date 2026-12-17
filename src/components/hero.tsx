@@ -53,8 +53,8 @@ export default function Hero() {
 
   return (
     <section
-      id="about"
-      className="grid grid-cols-1 items-center gap-14 py-20 sm:py-28 lg:min-h-[min(760px,calc(100svh-5rem))] lg:grid-cols-12 lg:gap-10"
+      id="hero"
+      className="scroll-mt-20 grid grid-cols-1 items-center gap-14 py-20 sm:py-28 lg:min-h-[min(760px,calc(100svh-5rem))] lg:grid-cols-12 lg:gap-10"
       aria-labelledby="hero-title"
     >
       <div className="min-w-0 lg:col-span-7">

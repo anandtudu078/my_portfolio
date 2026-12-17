@@ -40,7 +40,8 @@ export interface Project {
 export interface TimelineEntry {
   date: string;
   title: string;
-  type: "Hackathon" | "Open source";
+  type: "Engineering" | "Hackathon" | "Open source";
+  organization: string;
   description: string;
 }
 
@@ -245,16 +246,26 @@ export const projects: Project[] = [
 
 export const timeline: TimelineEntry[] = [
   {
+    date: "Current focus",
+    title: "Building full-stack & AI systems",
+    type: "Engineering",
+    organization: "Independent engineering",
+    description:
+      "Building useful products across full-stack engineering, AI systems, voice interfaces, and automation.",
+  },
+  {
     date: "2025 — present",
     title: "Lablab.ai Hackathons",
     type: "Hackathon",
+    organization: "Lablab.ai · IBM Bob 2.0",
     description:
-      "Participating in Lablab.ai hackathons, shipping AI developer tools including Safe-to-Touch for the IBM Bob 2.0 Hackathon, and building voice AI agents.",
+      "Shipping AI developer tools including Safe-to-Touch for IBM Bob 2.0 and building voice AI agents.",
   },
   {
     date: "2025 — present",
     title: "Condense Hackathon",
     type: "Hackathon",
+    organization: "Condense",
     description:
       "Participating in the Condense Hackathon and building real-time, systems-focused engineering prototypes.",
   },
@@ -262,7 +273,8 @@ export const timeline: TimelineEntry[] = [
     date: "2024 — present",
     title: "Growing through open source",
     type: "Open source",
+    organization: "Rocket.Chat · Zulip",
     description:
-      "Learning in public, exploring community-led projects, and looking for practical ways to contribute and improve.",
+      "Exploring community-led collaboration projects and practical ways to contribute and improve.",
   },
 ];
