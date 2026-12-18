@@ -128,3 +128,208 @@
     @apply font-sans;
   }
 }
+
+.dramatic-robot {
+  width: 52px;
+  height: 52px;
+  transform-origin: center;
+  will-change: left, top, transform;
+}
+
+.dramatic-robot__svg {
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 35%));
+}
+
+.dramatic-robot__head,
+.dramatic-robot__left-arm,
+.dramatic-robot__leg,
+.dramatic-robot__right-arm-pivot {
+  transform-box: view-box;
+}
+
+.dramatic-robot__head {
+  transform-origin: 40px 41px;
+}
+
+.dramatic-robot__left-arm {
+  transform-origin: 25px 43px;
+}
+
+.dramatic-robot--doraemon .dramatic-robot__head,
+.dramatic-robot--shaun .dramatic-robot__head {
+  transform-origin: 40px 25px;
+}
+
+.dramatic-robot--doraemon .dramatic-robot__left-arm {
+  transform-origin: 24px 43px;
+}
+
+.dramatic-robot--shaun .dramatic-robot__left-arm {
+  transform-origin: 27px 43px;
+}
+
+.dramatic-robot--shaun .dramatic-robot__right-arm-pivot {
+  transform-origin: 53px 43px;
+}
+
+.dramatic-robot__pointing-arm {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.dramatic-robot__right-arm-runner {
+  transition: opacity 180ms ease;
+}
+
+.dramatic-robot--idle .dramatic-robot__head {
+  animation: robot-curious-look 3.2s ease-in-out infinite;
+}
+
+.dramatic-robot--idle .dramatic-robot__left-arm {
+  animation: robot-idle-arm 2.8s ease-in-out infinite;
+}
+
+.dramatic-robot--pointing .dramatic-robot__right-arm-runner,
+.dramatic-robot--drama .dramatic-robot__right-arm-runner {
+  opacity: 0;
+}
+
+.dramatic-robot--pointing .dramatic-robot__pointing-arm,
+.dramatic-robot--drama .dramatic-robot__pointing-arm {
+  opacity: 1;
+}
+
+.dramatic-robot--pointing .dramatic-robot__left-arm {
+  animation: robot-balance-arm 220ms ease-out both;
+}
+
+.dramatic-robot--pointing .dramatic-robot__head {
+  animation: robot-point-nod 650ms ease-in-out infinite;
+}
+
+.dramatic-robot--drama .dramatic-robot__left-arm {
+  animation: robot-urgent-arm 300ms ease-in-out infinite alternate;
+}
+
+.dramatic-robot--disappointed .dramatic-robot__head {
+  animation: robot-head-no 150ms ease-in-out 2;
+}
+
+.dramatic-robot--disappointed .dramatic-robot__left-arm {
+  animation: robot-shrug 320ms ease-out;
+}
+
+.dramatic-robot--jumping .dramatic-robot__left-arm {
+  animation: robot-flail 260ms ease-in-out infinite alternate;
+}
+
+.dramatic-robot--jumping .dramatic-robot__right-arm-pivot {
+  transform-box: view-box;
+  animation: robot-airborne-arm 240ms ease-in-out infinite alternate;
+}
+
+.dramatic-robot--jumping .dramatic-robot__doraemon-arm .dramatic-robot__right-arm-runner {
+  transform-box: view-box;
+  transform-origin: 55px 49px;
+  animation: robot-airborne-arm 240ms ease-in-out infinite alternate;
+}
+
+.dramatic-robot__dust {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 1px;
+  height: 1px;
+}
+
+.dramatic-robot__dust i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: #a9eab0;
+  animation: robot-dust-pop 350ms ease-out both;
+}
+
+.dramatic-robot__dust i:nth-child(1) {
+  --dust-x: -12px;
+  --dust-y: -7px;
+}
+
+.dramatic-robot__dust i:nth-child(2) {
+  --dust-x: 10px;
+  --dust-y: -10px;
+  animation-delay: 35ms;
+}
+
+.dramatic-robot__dust i:nth-child(3) {
+  --dust-x: 0px;
+  --dust-y: -14px;
+  animation-delay: 60ms;
+}
+
+@keyframes robot-curious-look {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  78% { transform: rotate(-7deg); }
+  88% { transform: rotate(5deg); }
+}
+
+@keyframes robot-idle-arm {
+  0%, 82%, 100% { transform: rotate(0deg); }
+  90% { transform: rotate(-18deg); }
+}
+
+@keyframes robot-balance-arm {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(26deg); }
+}
+
+@keyframes robot-point-nod {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-5deg); }
+}
+
+@keyframes robot-urgent-arm {
+  from { transform: rotate(26deg); }
+  to { transform: rotate(38deg); }
+}
+
+@keyframes robot-head-no {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-8deg); }
+  70% { transform: rotate(8deg); }
+}
+
+@keyframes robot-shrug {
+  from { transform: rotate(0deg); }
+  50% { transform: rotate(-28deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes robot-flail {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(18deg); }
+}
+
+@keyframes robot-airborne-arm {
+  from { transform: rotate(-18deg); }
+  to { transform: rotate(22deg); }
+}
+
+@keyframes robot-dust-pop {
+  from { opacity: .8; transform: translate(0, 0) scale(.5); }
+  to { opacity: 0; transform: translate(var(--dust-x), var(--dust-y)) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dramatic-robot,
+  .dramatic-robot * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

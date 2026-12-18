@@ -91,15 +91,46 @@ export const techStack: TechCategory[] = [
   },
   {
     name: "Backend",
-    technologies: ["Python", "C++", "Node.js", "Express", "FastAPI"],
+    technologies: [
+      "Python",
+      "C++",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "REST APIs",
+      "WebSockets",
+      "Workflow automation",
+      "Security tooling",
+      "Endpoint analysis",
+      "Environment checks",
+      "Release automation",
+      "Repository analysis",
+      "Risk assessment",
+    ],
   },
   {
     name: "AI & Agents",
-    technologies: ["LLM APIs", "Voice AI", "Autonomous agents"],
+    technologies: [
+      "LLM APIs",
+      "Voice AI",
+      "Autonomous agents",
+      "Google GenAI",
+      "Safety workflows",
+      "Speech processing",
+    ],
   },
   {
-    name: "Databases & Infra",
-    technologies: ["PostgreSQL", "MongoDB", "Docker", "Git", "Vercel"],
+    name: "Database & Infra",
+    technologies: [
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "Git",
+      "Vercel",
+      "Prisma",
+      "Supabase",
+      "Hugging Face Spaces",
+    ],
   },
 ];
 
@@ -220,7 +251,7 @@ export const projects: Project[] = [
     bottleneckTitle: "Turning public work into relevant connections",
     bottleneckSolution:
       "Use synced GitHub projects and activity as concrete signals about a builder's interests, then connect those signals to engineering contacts so outreach can start with useful context rather than a generic message.",
-    techStack: ["Next.js", "TypeScript", "Prisma", "Supabase PostgreSQL"],
+    techStack: ["Next.js", "TypeScript", "Prisma", "Supabase", "PostgreSQL"],
     repoUrl: "https://github.com/anandtudu078/warmpath-india",
     liveUrl: null,
   },
@@ -243,6 +274,17 @@ export const projects: Project[] = [
     liveUrl: "https://huggingface.co/spaces/anandtudu078/safe-to-touch",
   },
 ];
+
+export function getProjectsForTechnology(technology: string): Project[] {
+  const normalizedTechnology = technology.trim().toLowerCase();
+  if (!normalizedTechnology) return [];
+
+  return projects.filter((project) =>
+    project.techStack.some(
+      (projectTechnology) => projectTechnology.trim().toLowerCase() === normalizedTechnology,
+    ),
+  );
+}
 
 export const timeline: TimelineEntry[] = [
   {

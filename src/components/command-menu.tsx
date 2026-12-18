@@ -24,6 +24,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { profile, projects, socialLinks } from "@/lib/data";
+import { setMascotPreference, useMascotPreference } from "@/lib/mascot-preference";
 
 const navigationItems = [
   { label: "Introduction", id: "hero", icon: MapPin },
@@ -38,9 +39,16 @@ const socialIcons = {
   Instagram: AtSign,
 };
 
+const mascotOptions = [
+  { value: "doraemon", label: "Doraemon" },
+  { value: "shaun", label: "Shaun the Sheep" },
+  { value: "off", label: "Off" },
+] as const;
+
 export default function CommandMenu() {
   const [open, setOpen] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const mascot = useMascotPreference();
   const router = useRouter();
 
   useEffect(() => {
@@ -125,6 +133,29 @@ export default function CommandMenu() {
               >
                 <FolderKanban aria-hidden="true" className="text-zinc-500" />
                 <span>{project.title}</span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+
+          <CommandGroup heading="Mascot">
+            {mascotOptions.map((option) => (
+              <CommandItem
+                key={option.value}
+                value={`mascot ${option.label} ${option.value}`}
+                onSelect={() => {
+                  setMascotPreference(option.value);
+                  setOpen(false);
+                }}
+              >
+                {mascot === option.value ? (
+                  <Check aria-hidden="true" className="text-emerald-400" />
+                ) : (
+                  <span aria-hidden="true" className="size-4" />
+                )}
+                <span>{option.label}</span>
+                {mascot === option.value && (
+                  <span className="ml-auto text-xs text-zinc-500">Selected</span>
+                )}
               </CommandItem>
             ))}
           </CommandGroup>

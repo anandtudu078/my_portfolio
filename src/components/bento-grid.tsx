@@ -1,37 +1,39 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   AtSign,
   Braces,
-  Code2,
   CirclePlay,
-  Database,
   Layers3,
-  Orbit,
-  Server,
 } from "lucide-react";
 import {
   communityHighlights,
   engineeringFocus,
+  getProjectsForTechnology,
+  projects,
   socialLinks,
   techStack,
 } from "@/lib/data";
 
-const categoryIcons = [Code2, Server, Orbit, Database];
-
-function categoryId(category: string) {
-  return `tech-tab-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-}
+const allTechnologies = Array.from(
+  new Set([
+    ...techStack.flatMap((category) => category.technologies),
+    ...projects.flatMap((project) => project.techStack),
+  ]),
+);
+const categoryFilters = [{ name: "All", technologies: allTechnologies }, ...techStack];
 
 export default function BentoGrid() {
-  const [activeCategory, setActiveCategory] = useState(techStack[0].name);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedTechnology, setSelectedTechnology] = useState("Next.js");
   const shouldReduceMotion = useReducedMotion();
   const selectedCategory =
-    techStack.find((category) => category.name === activeCategory) ?? techStack[0];
+    categoryFilters.find((category) => category.name === activeCategory) ?? categoryFilters[0];
+  const matchingProjects = getProjectsForTechnology(selectedTechnology);
   const creatorLinks = socialLinks.filter(
     (social) => social.platform === "YouTube" || social.platform === "Instagram",
   );
@@ -53,23 +55,10 @@ export default function BentoGrid() {
     },
   };
 
-  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let nextIndex: number | undefined;
-
-    if (event.key === "ArrowRight") {
-      nextIndex = (index + 1) % techStack.length;
-    } else if (event.key === "ArrowLeft") {
-      nextIndex = (index - 1 + techStack.length) % techStack.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = techStack.length - 1;
-    }
-
-    if (nextIndex !== undefined) {
-      event.preventDefault();
-      setActiveCategory(techStack[nextIndex].name);
-      tabRefs.current[nextIndex]?.focus();
+  function selectCategory(category: (typeof categoryFilters)[number]) {
+    setActiveCategory(category.name);
+    if (!category.technologies.includes(selectedTechnology)) {
+      setSelectedTechnology(category.technologies[0] ?? "");
     }
   }
 
@@ -111,61 +100,121 @@ export default function BentoGrid() {
           </div>
 
           <div
-            role="tablist"
-            aria-label="Technology categories"
-            className="mb-5 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter technologies by category"
+            className="mb-4 flex flex-wrap gap-2"
           >
-            {techStack.map((category, index) => {
-              const Icon = categoryIcons[index];
+            {categoryFilters.map((category) => {
               const isSelected = category.name === activeCategory;
 
               return (
                 <button
                   key={category.name}
-                  ref={(element) => {
-                    tabRefs.current[index] = element;
-                  }}
-                  id={categoryId(category.name)}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  aria-controls="tech-category-panel"
-                  tabIndex={isSelected ? 0 : -1}
-                  onClick={() => setActiveCategory(category.name)}
-                  onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400 ${
+                  aria-pressed={isSelected}
+                  onClick={() => selectCategory(category)}
+                  className={`rounded-md border px-3 py-1.5 font-mono text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400 ${
                     isSelected
                       ? "border-zinc-600 bg-zinc-800 text-zinc-100"
                       : "border-zinc-800 bg-zinc-950/40 text-zinc-500 hover:text-zinc-300"
                   }`}
                 >
-                  <Icon aria-hidden="true" className="size-3.5" />
                   {category.name}
                 </button>
               );
             })}
           </div>
 
-          <div
-            id="tech-category-panel"
-            role="tabpanel"
-            aria-labelledby={categoryId(selectedCategory.name)}
-            tabIndex={0}
-            className="min-h-24 rounded-xl border border-zinc-800/80 bg-zinc-950/40 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
-          >
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-wide text-zinc-600">
-              {selectedCategory.name}
-            </p>
-            <ul className="flex flex-wrap gap-2">
-              {selectedCategory.technologies.map((technology) => (
-                <li
-                  key={technology}
-                  className="rounded-md border border-zinc-800 bg-zinc-900/70 px-2.5 py-1.5 font-mono text-xs text-zinc-300"
+          <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+            <div className="min-w-0 rounded-xl border border-zinc-800/80 bg-zinc-950/40 p-4">
+              <p className="mb-3 font-mono text-[10px] uppercase tracking-wide text-zinc-600">
+                {selectedCategory.name} · Select a technology
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {selectedCategory.technologies.map((technology) => {
+                  const isSelected = technology === selectedTechnology;
+
+                  return (
+                    <li key={technology}>
+                      <motion.button
+                        layout
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => setSelectedTechnology(technology)}
+                        transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+                        className={`relative overflow-hidden rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400 ${
+                          isSelected
+                            ? "border-zinc-600 text-zinc-100"
+                            : "border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                        }`}
+                      >
+                        {isSelected && (
+                          <motion.span
+                            layoutId="active-tech-pill"
+                            aria-hidden="true"
+                            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+                            className="absolute inset-0 z-0 rounded-md bg-zinc-800"
+                          />
+                        )}
+                        <span className="relative z-10">{technology}</span>
+                      </motion.button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className="min-w-0 rounded-xl border border-zinc-800/80 bg-zinc-950/40 p-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-wide text-zinc-600">
+                  Stack → proof
+                </p>
+                <span className="font-mono text-[10px] text-zinc-500">{selectedTechnology}</span>
+              </div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={selectedTechnology}
+                  aria-live="polite"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
                 >
-                  {technology}
-                </li>
-              ))}
-            </ul>
+                  {matchingProjects.length > 0 ? (
+                    <ul className="divide-y divide-zinc-800/70">
+                      {matchingProjects.map((project) => (
+                        <li key={project.slug} className="py-3 first:pt-1 last:pb-1">
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-400"
+                          >
+                            <span className="flex min-w-0 items-center justify-between gap-3">
+                              <span className="truncate text-sm font-medium text-zinc-200 transition-colors group-hover:text-white">
+                                {project.title}
+                              </span>
+                              <ArrowUpRight
+                                aria-hidden="true"
+                                className="size-3.5 shrink-0 text-zinc-600 transition-colors group-hover:text-zinc-300"
+                              />
+                            </span>
+                            <span className="mt-1 block text-xs leading-5 text-zinc-500">
+                              <span className="font-mono text-zinc-400">{project.metric}</span>
+                              <span aria-hidden="true"> · </span>
+                              {project.bottleneckTitle}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="py-2 text-xs leading-5 text-zinc-500">
+                      No case study currently lists {selectedTechnology}; project matches appear here
+                      when documented in the stack data.
+                    </p>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </motion.article>
 

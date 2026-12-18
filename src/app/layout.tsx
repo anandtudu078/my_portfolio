@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import AiAssistant from "@/components/ai-assistant";
 import CommandMenu from "@/components/command-menu";
+import DramaticRobot from "@/components/dramatic-robot";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import "./globals.css";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <AiAssistant />
+        <DramaticRobot />
       </body>
     </html>
   );
