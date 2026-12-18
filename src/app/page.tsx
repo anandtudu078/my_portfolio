@@ -2,7 +2,8 @@ import Hero from "@/components/hero";
 import BentoGrid from "@/components/bento-grid";
 import ProjectsSection from "@/components/projects-section";
 import Timeline from "@/components/timeline";
-import { profile, techStack } from "@/lib/data";
+import GithubStats from "@/components/github-stats";
+import { techStack } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
         <BentoGrid />
         <ProjectsSection />
         <Timeline />
+        <GithubStats />
 
         <section id="stack" className="scroll-mt-20 border-t border-zinc-900 py-20 sm:py-24">
           <div className="mb-10">
@@ -46,15 +48,6 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="flex flex-col gap-3 border-t border-zinc-900 py-7 text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
-          <p>Designed and built by {profile.name}.</p>
-          <a
-            href="#hero"
-            className="w-fit font-mono transition-colors hover:text-zinc-300"
-          >
-            Back to top ↑
-          </a>
-        </footer>
       </div>
     </main>
   );
